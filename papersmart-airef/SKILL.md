@@ -1,7 +1,18 @@
 ---
 name: papersmart-airef
-description: Resolve PaperSmart inline AIREF markers by finding suitable scholarly or authoritative evidence, adding citation markers, revising the marked claim when needed, and logging the citation decision. Use when a manuscript contains markers such as *content*AIREF or when the user asks to support marked claims with literature or evidence.
+description: "AIREF 补引、精确原文页码和主张核验。Verify exact quotations and citation support."
 ---
+
+# PaperSmart Airef
+
+## Project location
+
+以用户指定的论文目录为准，否则使用当前论文目录。任意文件夹均可直接使用，无需注册、迁移、共享配置或创建模板。需要解析时用同级 papersmart-workspace/scripts/projects.py，保留用户工作目录。跨项目文献库使用其 library 值，受授权范围限制。共享资料可缺省，历史 active_project 不得改变当前目标。沿用现有目录、语言与用户约定，下面的路径是相对论文目录的默认值。只读任务不写文件。
+
+
+收到 Review 委托或仅要求核对时，仅读取并返回位置、缺页、支持程度和修正建议。以下替换正文、清除标记和更新书目步骤仅适用于明确要求实施的任务。
+
+先拆解范围、数字和因果。按项目、授权集合、许可外部来源逐级核对反例。采用 papersmart-literature/references/evidence.md 的逐页检索与 {{quote:证据ID}}。原话准确和语义支持分别记录，缺证据保留 TODO 并阻止终稿。原稿保留，不以翻译、未核 OCR 或二手材料冒充原话。
 
 # PaperSmart-AIREF
 
@@ -28,7 +39,7 @@ Use this skill for inline evidence-support markers in PaperSmart manuscripts.
 
 ## CNKI sources
 
-When the user requests CNKI collection, use `papersmart-cnki` if available. Match each record to its attachment and check the exact passage, version and page before resolving a marker. Track missing full text separately.
+When the user requests CNKI collection, use `papersmart-zotero` if available. Match each record to its attachment and check the exact passage, version and page before resolving a marker. Track missing full text separately.
 
 ## Boundaries
 

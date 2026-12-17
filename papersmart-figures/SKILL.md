@@ -1,7 +1,16 @@
 ---
 name: papersmart-figures
-description: Plan, create, revise, audit, and caption PaperSmart manuscript figures, tables, workflow diagrams, data visualizations, and composite figures using project evidence and journal requirements. Use when the user asks for figure planning, visualization plans, manuscript-ready scientific diagrams, data plots, figure captions, figure QA, image orientation checks, or updates to 03_output/figures and 03_output/supplement/visualization_plan.md.
+description: "科研图表、流程图、图注和图件质量检查。Create, revise or audit PaperSmart figures and tables."
 ---
+
+# PaperSmart Figures
+
+## Project location
+
+以用户指定的论文目录为准，否则使用当前论文目录。任意文件夹均可直接使用，无需注册、迁移、共享配置或创建模板。需要解析时用同级 papersmart-workspace/scripts/projects.py，保留用户工作目录。跨项目文献库使用其 library 值，受授权范围限制。共享资料可缺省，历史 active_project 不得改变当前目标。沿用现有目录、语言与用户约定，下面的路径是相对论文目录的默认值。只读任务不写文件。
+
+
+复用 analysis 结果、版本和数据位置。保存脚本参数、原图、单位与排除规则。仅按要求同步正文，保持统计口径。
 
 # PaperSmart-figures
 
@@ -10,15 +19,6 @@ description: Plan, create, revise, audit, and caption PaperSmart manuscript figu
 Make figures serve the manuscript argument. Figure work starts by defining the conclusion each figure should support, then choosing the data, visual form, caption, and manuscript placement.
 
 Use `nature-figure` for journal-grade scientific plotting when its trigger fits. If that skill requires the user to choose Python or R, ask exactly that before plotting.
-
-## Language And Path Mode
-
-Before reading project files, read the PaperSmart profile:
-
-- English mode: `shared/memory/papersmart_profile.md`
-- Chinese mode: `共享/记忆/papersmart_profile.md`
-
-Use the configured path map. If `language` is `zh`, use Chinese folder names and answer in Chinese. If no profile exists, assume English mode.
 
 ## Required Reading
 

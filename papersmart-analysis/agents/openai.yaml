@@ -1,0 +1,4 @@
+interface:
+  display_name: "PaperSmart Analysis"
+  short_description: "数据清洗、统计、实验评价、数值复算、敏感性与复现。Analyze research data and verify"
+  default_prompt: "Use $papersmart-analysis for the requested PaperSmart workflow."

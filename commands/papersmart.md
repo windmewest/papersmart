@@ -1,47 +1,18 @@
 ---
-description: Route a PaperSmart manuscript workflow request to the right PaperSmart skill.
+description: Route PaperSmart tasks to the appropriate workflow.
 ---
 
-# /papersmart
+Use the explicitly named paper folder or the current folder. No registration or workspace is required. Discussion and review leave manuscripts unchanged. Choose by deliverable, coordinating only required steps.
 
-Route the user's request to the smallest suitable PaperSmart skill.
-
-## Preflight
-
-1. Identify whether the user wants workspace setup, workspace update, a new project, CNKI import, outline, draft, revision, translation, figures, or submission.
-2. Read `shared/memory/papersmart_profile.md` or `共享/记忆/papersmart_profile.md` when a workspace already exists.
-3. If multiple projects exist and no active project is clear, ask before writing.
-4. When routing to `PaperSmart-outline` or `PaperSmart-draft`, preserve that skill's clarification gate before outline or manuscript writing.
-
-## Plan
-
-Choose one route:
-
-| Request | Use |
-| --- | --- |
-| First-time setup | `PaperSmart-init` |
-| Update existing workspace after a PaperSmart release | `PaperSmart-update` |
-| Create a new paper project | `PaperSmart-new-project` |
-| Check CNKI Search or save keyword results to Zotero | `PaperSmart-CNKI` |
-| Build the argument and structure | `PaperSmart-outline` |
-| Draft or major rewrite | `PaperSmart-draft` |
-| Focused local edits | `PaperSmart-revision` |
-| Chinese academic translation | `PaperSmart-translation` |
-| Figure planning or generation | `PaperSmart-figures` |
-| Journal submission package | `PaperSmart-submission` |
-
-## Commands
-
-Do not perform all PaperSmart actions at once. Invoke the selected skill and follow its workflow.
-
-## Verification
-
-Confirm the selected skill and destination. For project changes, identify the active project and language mode. CNKI setup can run outside a project.
-
-## Summary
-
-Report which PaperSmart skill was used and what files were created or updated.
-
-## Next Steps
-
-Suggest the next PaperSmart command only when it follows directly from the current result.
+- $papersmart-workspace — 工作区初始化、创建论文、切换项目及旧结构维护。Initialize, create, switch or migrate PaperSmart projects.
+- $papersmart-zotero — 文献采集入库与预处理、知网 CNKI、SCI/SCIE、Web of Science、ScienceDirect、DOI、RIS/BibTeX、Zotero Connector 排错。
+- $papersmart-literature — 文献检索、精读、综述、方法比较、分批筛选与逐页证据检索。Search and synthesize scholarly literature.
+- $papersmart-research — 选题、理论框架、创新性、实验设计、结果解释和大纲。Plan research, hypotheses and manuscript outlines.
+- $papersmart-analysis — 数据清洗、统计、实验评价、数值复算、敏感性与复现。Analyze research data and verify quantitative claims.
+- $papersmart-writing — 论文正文写作、重大章节重构和全文整合。Draft manuscripts or rebuild Results and Discussion.
+- $papersmart-review — 独立审阅研究方案、方法、稿件，模拟同行评审与投稿前检查。Critique manuscripts without editing.
+- $papersmart-airef — AIREF 补引、精确原文页码和主张核验。Verify exact quotations and citation support.
+- $papersmart-figures — 科研图表、流程图、图注和图件质量检查。Create, revise or audit PaperSmart figures and tables.
+- $papersmart-revision — 局部修订、返修回复、AIGEN/AIPO。Apply targeted edits and respond to reviewers.
+- $papersmart-translation — 中英双向翻译、术语与双语校对。Translate scholarly manuscripts between Chinese and English.
+- $papersmart-submission — 投稿材料、匿名稿、附信与正式包检查。Prepare journal submission packages and verify readiness.

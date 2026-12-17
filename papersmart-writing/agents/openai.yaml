@@ -1,0 +1,4 @@
+interface:
+  display_name: "PaperSmart Writing"
+  short_description: "论文正文写作、重大章节重构和全文整合。Draft manuscripts or rebuild Results a"
+  default_prompt: "Use $papersmart-writing for the requested PaperSmart workflow."

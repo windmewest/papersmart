@@ -1,0 +1,4 @@
+interface:
+  display_name: "PaperSmart Research"
+  short_description: "选题、理论框架、创新性、实验设计、结果解释和大纲。Plan research, hypotheses and ma"
+  default_prompt: "Use $papersmart-research for the requested PaperSmart workflow."

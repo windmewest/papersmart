@@ -1,6 +1,6 @@
 {
   "name": "papersmart",
-  "version": "0.5.0",
+  "version": "0.6.1",
   "description": "PaperSmart manuscript workflow skills and slash commands for scientific writing projects.",
   "author": {
     "name": "PaperSmart"
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "PaperSmart",
     "shortDescription": "Manage scientific manuscript projects with PaperSmart",
-    "longDescription": "PaperSmart provides reusable manuscript workflows for workspace initialization, safe updates, new paper projects, CNKI imports into Zotero, outlines, drafting, revisions, translations, figures, and submission packages.",
+    "longDescription": "Twelve workflows for research, Zotero sources, verified quotations, analysis, drafting, review and submission.",
     "developerName": "PaperSmart",
     "category": "Productivity",
     "capabilities": [

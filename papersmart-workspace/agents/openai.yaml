@@ -1,0 +1,4 @@
+interface:
+  display_name: "PaperSmart Workspace"
+  short_description: "工作区初始化、创建论文、切换项目及旧结构维护。Initialize, create, switch or migr"
+  default_prompt: "Use $papersmart-workspace for the requested PaperSmart workflow."

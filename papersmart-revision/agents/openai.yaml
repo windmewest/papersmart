@@ -1,4 +1,4 @@
 interface:
-  display_name: "PaperSmart-revision"
-  short_description: "Apply local manuscript revisions safely"
-  default_prompt: "Use $papersmart-revision to apply focused revisions to an existing PaperSmart manuscript."
+  display_name: "PaperSmart Revision"
+  short_description: "局部修订、返修回复、AIGEN/AIPO。Apply targeted edits and respond to "
+  default_prompt: "Use $papersmart-revision for the requested PaperSmart workflow."

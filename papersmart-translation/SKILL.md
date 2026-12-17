@@ -1,22 +1,22 @@
 ---
 name: papersmart-translation
-description: Translate or localize an existing PaperSmart manuscript into polished Chinese academic prose while preserving scientific meaning, evidence boundaries, citations, figure/table numbering, TODO markers, and declarations. Use when the user asks for a Chinese academic translation, Chinese journal-style version, bilingual preparation, Chinese collaborator version, or 03_output/translation/paper_zh.md.
+description: "中英双向翻译、术语与双语校对。Translate scholarly manuscripts between Chinese and English."
 ---
+
+# PaperSmart Translation
+
+## Project location
+
+以用户指定的论文目录为准，否则使用当前论文目录。任意文件夹均可直接使用，无需注册、迁移、共享配置或创建模板。需要解析时用同级 papersmart-workspace/scripts/projects.py，保留用户工作目录。跨项目文献库使用其 library 值，受授权范围限制。共享资料可缺省，历史 active_project 不得改变当前目标。沿用现有目录、语言与用户约定，下面的路径是相对论文目录的默认值。只读任务不写文件。
+
+
+下文中文流程为默认范例，中译英时另存 paper_en.md。记录源段落版本，标记过期译文。保留 {{quote:...}} 与原语，译文标明作者译，核对数字、语气和引用。
 
 # PaperSmart-translation
 
 ## Overview
 
 Create a Chinese academic version of an existing PaperSmart manuscript. This is a translation and localization workflow, not a new drafting workflow.
-
-## Language And Path Mode
-
-Before reading project files, read the PaperSmart profile:
-
-- English mode: `shared/memory/papersmart_profile.md`
-- Chinese mode: `共享/记忆/papersmart_profile.md`
-
-Use the configured path map. This skill normally writes Chinese output even if the workspace is in English mode.
 
 ## Required Reading
 

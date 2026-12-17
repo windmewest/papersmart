@@ -1,7 +1,16 @@
 ---
 name: papersmart-revision
-description: Apply focused local revisions to an existing PaperSmart manuscript while preserving source integrity, evidence traceability, figure/table numbering, citations, and change logs. Use when the user asks for local edits, reviewer-style fixes, section polishing, targeted restructuring, citation cleanup, caption updates, inline AIGEN/AIPO markers, or specific changes after 03_output/manuscript/paper.md already exists.
+description: "局部修订、返修回复、AIGEN/AIPO。Apply targeted edits and respond to reviewers."
 ---
+
+# PaperSmart Revision
+
+## Project location
+
+以用户指定的论文目录为准，否则使用当前论文目录。任意文件夹均可直接使用，无需注册、迁移、共享配置或创建模板。需要解析时用同级 papersmart-workspace/scripts/projects.py，保留用户工作目录。跨项目文献库使用其 library 值，受授权范围限制。共享资料可缺省，历史 active_project 不得改变当前目标。沿用现有目录、语言与用户约定，下面的路径是相对论文目录的默认值。只读任务不写文件。
+
+
+只提意见交 review。按意见 ID 记录采纳、拒绝、待补、理由和修改前后位置。AIREF 先核证再润色，不改写 {{quote:...}}。研究主线变化回 research。按范围复查图注、表格和摘要。
 
 # PaperSmart-revision
 
@@ -9,7 +18,7 @@ description: Apply focused local revisions to an existing PaperSmart manuscript 
 
 Handle local manuscript changes after a draft exists. Keep the change scoped to the user's request, and synchronize any affected tables, figures, captions, citations, references, and logs.
 
-Use `PaperSmart-draft` instead when the user asks for a full manuscript, a major rewrite of the argument, or new Results based on unaudited data.
+Use `papersmart-writing` instead when the user asks for a full manuscript, a major rewrite of the argument, or new Results based on unaudited data.
 
 ## Critical Rule: Review Advice Is Not Manuscript Text
 
@@ -20,15 +29,6 @@ Classify the task before editing:
 - If the user asks for both advice and implementation, separate the artifacts: advice/report in `03_output/revision` or `03_output/supplement`, manuscript changes in `03_output/manuscript/paper.md`.
 
 Chinese triggers such as `审核`, `审稿`, `评审`, `修改意见`, `修改建议`, `改进建议`, `方法改进`, `操作步骤`, and `审核意见` are review/advice tasks by default, not manuscript-generation tasks. Match review/advice output language to the manuscript's primary language unless the user specifies otherwise.
-
-## Language And Path Mode
-
-Before reading project files, read the PaperSmart profile:
-
-- English mode: `shared/memory/papersmart_profile.md`
-- Chinese mode: `共享/记忆/papersmart_profile.md`
-
-Use the configured path map. If `language` is `zh`, use Chinese folder names and answer in Chinese. If no profile exists, assume English mode.
 
 ## Required Reading
 
@@ -139,4 +139,4 @@ Before finishing, report:
 - Any remaining `TODO:` or author-confirmation item.
 - Whether any `AIGEN` or `AIPO` markers were resolved, and whether any markers remain intentionally.
 - Whether user comments or chat instructions were converted into manuscript-safe scientific changes and logged outside the body text.
-- Whether the task stayed local or should trigger a broader `PaperSmart-draft` pass later.
+- Whether the task stayed local or should trigger a broader `papersmart-writing` pass later.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "PaperSmart Review"
+  short_description: "独立审阅研究方案、方法、稿件，模拟同行评审与投稿前检查。Critique manuscripts without "
+  default_prompt: "Use $papersmart-review for the requested PaperSmart workflow."

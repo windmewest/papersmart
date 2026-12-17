@@ -1,4 +1,4 @@
 interface:
-  display_name: "PaperSmart-figures"
-  short_description: "Plan and generate manuscript-ready figures"
-  default_prompt: "Use $papersmart-figures to plan or generate manuscript-ready figures for a PaperSmart project."
+  display_name: "PaperSmart Figures"
+  short_description: "科研图表、流程图、图注和图件质量检查。Create, revise or audit PaperSmart fig"
+  default_prompt: "Use $papersmart-figures for the requested PaperSmart workflow."

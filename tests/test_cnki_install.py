@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SKILL = Path(__file__).resolve().parents[1] / "papersmart-cnki"
+SKILL = Path(__file__).resolve().parents[1] / "papersmart-zotero"
 SCRIPT = SKILL / "scripts" / "install_cnki.py"
 NAME = "CNKI Search.js"
 BASE = b'{"translatorID":"9b2409a0-34b1-480c-a9e0-1bda74eadcd7"}\nvar exports = {scrapeMain};'
