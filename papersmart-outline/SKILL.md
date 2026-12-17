@@ -141,6 +141,8 @@ Source priority:
 
 ## Evidence Rules
 
+When the user requests CNKI collection, pass the agreed search terms and scope to `papersmart-cnki` if available. Keep unverified results in the evidence plan until the relevant passages have been checked.
+
 - Do not invent data, methods, results, citations, author details, journal requirements, ethics, funding, conflicts, or acknowledgements.
 - Treat target-journal files and writing samples as style references unless the manuscript explicitly discusses their substantive claims.
 - Do not cite style-only samples as scholarly evidence.

@@ -15,6 +15,7 @@ Use it when a paper has more than a single draft file: data tables, figures, jou
 | [`PaperSmart-init`](papersmart-init/SKILL.md) | You are setting up a workspace for the first time | Workspace folders, language profile, templates, and optional companion skills |
 | [`PaperSmart-update`](papersmart-update/SKILL.md) | PaperSmart has changed and an existing workspace needs the current structure | Missing folders/templates, preserved files, migration notes, update report |
 | [`PaperSmart-new-project`](papersmart-new-project/SKILL.md) | You are starting a new manuscript project | A new `paper_XX_slug` project folder |
+| [`PaperSmart-CNKI`](papersmart-cnki/SKILL.md) | You want to save selected CNKI results to Zotero | Selected records, PDF checks and missing items |
 | [`PaperSmart-outline`](papersmart-outline/SKILL.md) | You need the argument before drafting | Thesis, section plan, evidence plan, figure and table plan |
 | [`PaperSmart-draft`](papersmart-draft/SKILL.md) | You need a full draft or major rewrite | Manuscript plus analysis, literature, visualization, and claim-source files |
 | [`PaperSmart-revision`](papersmart-revision/SKILL.md) | A manuscript exists and needs focused edits | Revised text, synchronized citations, figure and table updates, change log |
@@ -162,6 +163,7 @@ flowchart LR
   B --> C["Draft/source folder"]
   B --> D["Reference folder<br/>journal, literature, writing samples"]
   C --> E["PaperSmart-outline<br/>argument and evidence plan"]
+  K["PaperSmart-CNKI<br/>CNKI selection and Zotero attachment checks"] -.-> D
   D --> E
   E --> F["PaperSmart-draft<br/>manuscript and analysis outputs"]
   F --> G["PaperSmart-figures<br/>figures, captions, QA"]
@@ -171,6 +173,21 @@ flowchart LR
   H --> J
   I --> J
 ```
+
+## Save CNKI results to Zotero
+
+Use `/papersmart-cnki` or `$papersmart-cnki` for setup, a test, or a batch import. The skill includes a [search translator](<papersmart-cnki/assets/CNKI Search.js>) for the current page. Zotero Connector and a compatible Chinese community `CNKI.js` are separate dependencies. See the [setup and rollback instructions](papersmart-cnki/SKILL.md).
+
+1. With Zotero closed, run the commands below from the repository root using Python 3.9+. Replace the placeholder with the actual translators directory. The first checks compatibility. The second adds one file and refuses to overwrite conflicts.
+2. Start Zotero, open CNKI keyword results, select academic journals and wait for the list. Click **Save to Zotero (CNKI Search)**, choose titles and confirm once. Repeat per page. If the button says **Web Page**, check desktop availability in Connector preferences and reload.
+3. Check each saved record for a readable PDF. Full text depends on access. Confirm the relevant pages before using a paper to support a claim.
+
+```sh
+python papersmart-cnki/scripts/install_cnki.py "<Zotero data directory>/translators"
+python papersmart-cnki/scripts/install_cnki.py "<Zotero data directory>/translators" --install
+```
+
+Tested with Zotero 10.0.10, Edge Connector 5.0.218 and the 2026-12-03 CNKI base translator. The keyword test saved two selected records with one readable PDF each in an isolated library. Run the offline checks with `node --test tests/cnki-search.test.cjs` and `python -m unittest discover -s tests`.
 
 ## Install
 
@@ -197,6 +214,7 @@ After plugin installation and restart, these slash commands are available:
 | `/papersmart-outline` | `PaperSmart-outline` |
 | `/papersmart-draft` | `PaperSmart-draft` |
 | `/papersmart-revision` | `PaperSmart-revision` |
+| `/papersmart-cnki` | `PaperSmart-CNKI` |
 | `/papersmart-airef` | `PaperSmart-AIREF` |
 | `/papersmart-translation` | `PaperSmart-translation` |
 | `/papersmart-figures` | `PaperSmart-figures` |
@@ -211,6 +229,7 @@ Copy the `papersmart-*` folders into your assistant's local skills directory, th
   papersmart-init/
   papersmart-update/
   papersmart-new-project/
+  papersmart-cnki/
   papersmart-outline/
   papersmart-draft/
   papersmart-revision/

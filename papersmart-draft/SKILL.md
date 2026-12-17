@@ -223,6 +223,7 @@ Use companion skills when their trigger fits:
 - Use `PaperSmart-translation` for Chinese academic translation.
 - Use `PaperSmart-figures` for figure planning, generation, and QA.
 - Use `PaperSmart-submission` for journal submission packages.
+- Use `papersmart-cnki` when the user requests CNKI imports into Zotero. Check the source text and record page locations before adding claims to the evidence matrix.
 - Use `nature-academic-search` for structured literature retrieval and citation verification.
 - Use `nature-writing` or `nature-polishing` for Nature-leaning academic structure or prose quality when the user asks for that style.
 - Use `nature-figure` for manuscript-grade scientific figures when the user selects Python or R.

@@ -15,6 +15,7 @@ PaperSmart 是一组用于科研论文项目的可复用技能。它不是“一
 | [`PaperSmart-init`](papersmart-init/SKILL.md) | 第一次搭建工作区 | 工作区目录、语言配置、模板、可选配套技能 |
 | [`PaperSmart-update`](papersmart-update/SKILL.md) | PaperSmart 升级后，需要更新既有工作区结构 | 缺失目录和模板、保留记录、迁移说明、更新报告 |
 | [`PaperSmart-new-project`](papersmart-new-project/SKILL.md) | 开始新的论文项目 | 新的 `paper_XX_slug` 项目文件夹 |
+| [`PaperSmart-CNKI`](papersmart-cnki/SKILL.md) | 从知网检索结果批量保存论文到 Zotero | 当前页所选题录、全文核验和缺失清单 |
 | [`PaperSmart-outline`](papersmart-outline/SKILL.md) | 正式起草前梳理论证 | 核心论点、章节计划、证据计划、图表计划 |
 | [`PaperSmart-draft`](papersmart-draft/SKILL.md) | 生成全文初稿或大幅重写 | 正文，以及分析、文献、可视化、主张来源文件 |
 | [`PaperSmart-revision`](papersmart-revision/SKILL.md) | 已有正文后做局部修改 | 修订后的文字、同步后的引用和图表、修改记录 |
@@ -162,6 +163,7 @@ flowchart LR
   B --> C["草稿/原始材料"]
   B --> D["参考材料<br/>期刊、文献、写作样本"]
   C --> E["PaperSmart-outline<br/>论证和证据计划"]
+  K["PaperSmart-CNKI<br/>知网检索与 Zotero 附件核验"] -.-> D
   D --> E
   E --> F["PaperSmart-draft<br/>正文和分析输出"]
   F --> G["PaperSmart-figures<br/>图表、题注、检查"]
@@ -171,6 +173,21 @@ flowchart LR
   H --> J
   I --> J
 ```
+
+## 从知网关键词检索页批量保存到 Zotero
+
+用 `/papersmart-cnki` 或 `$papersmart-cnki` 检查配置、测试或导入论文。技能自带[关键词检索转换器](<papersmart-cnki/assets/CNKI Search.js>)。另需安装 Zotero Connector 和兼容的中文社区基础转换器 `CNKI.js`。详见[依赖检查与回退说明](papersmart-cnki/SKILL.md)。
+
+1. 关闭 Zotero，在仓库根目录用 Python 3.9 或更高版本执行下方命令。请把占位路径换成 Zotero 数据目录中的实际 translators 文件夹。第一条命令只检查，第二条只新增文件，发生冲突时保留原件。
+2. 启动 Zotero，在知网检索关键词，选择“学术期刊”。等列表加载后点击浏览器工具栏的 **Save to Zotero (CNKI Search)**，在弹窗中勾选论文，确认一次。翻页后重新选择。若仍显示 **Web Page**，在 Connector 选项确认桌面端已连接，再刷新结果页。
+3. 逐篇核对题录和 PDF。能否获取全文取决于访问权限。用于写作前，核对支持具体主张的原文和页码。
+
+```sh
+python papersmart-cnki/scripts/install_cnki.py "<Zotero 数据目录>/translators"
+python papersmart-cnki/scripts/install_cnki.py "<Zotero 数据目录>/translators" --install
+```
+
+验证环境为 Zotero 10.0.10、Edge Connector 5.0.218 和 2026-12-03 版 CNKI 基础转换器。独立库实测一次勾选两篇，新增两条题录，各有一份可读 PDF。离线测试可运行 `node --test tests/cnki-search.test.cjs` 和 `python -m unittest discover -s tests`。
 
 ## 安装
 
@@ -197,6 +214,7 @@ PaperSmart 支持两种安装方式。
 | `/papersmart-outline` | `PaperSmart-outline` |
 | `/papersmart-draft` | `PaperSmart-draft` |
 | `/papersmart-revision` | `PaperSmart-revision` |
+| `/papersmart-cnki` | `PaperSmart-CNKI` |
 | `/papersmart-airef` | `PaperSmart-AIREF` |
 | `/papersmart-translation` | `PaperSmart-translation` |
 | `/papersmart-figures` | `PaperSmart-figures` |
@@ -211,6 +229,7 @@ PaperSmart 支持两种安装方式。
   papersmart-init/
   papersmart-update/
   papersmart-new-project/
+  papersmart-cnki/
   papersmart-outline/
   papersmart-draft/
   papersmart-revision/

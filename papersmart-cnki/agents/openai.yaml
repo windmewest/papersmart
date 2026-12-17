@@ -1,0 +1,4 @@
+interface:
+  display_name: "PaperSmart-CNKI"
+  short_description: "Save selected CNKI papers to Zotero and verify PDFs"
+  default_prompt: "Use $papersmart-cnki to check my Zotero setup, save selected CNKI results, and verify their attachments."

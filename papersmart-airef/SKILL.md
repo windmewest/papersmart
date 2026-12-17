@@ -26,6 +26,10 @@ Use this skill for inline evidence-support markers in PaperSmart manuscripts.
 7. Replace the entire marked pattern, including asterisks and `AIREF`, with clean manuscript prose and citation markers.
 8. Update the reference list, figure/table source statements, and change logs when sources or figure claims change.
 
+## CNKI sources
+
+When the user requests CNKI collection, use `papersmart-cnki` if available. Match each record to its attachment and check the exact passage, version and page before resolving a marker. Track missing full text separately.
+
 ## Boundaries
 
 - Do not invent citations, DOIs, URLs, page ranges, publication years, or source claims.
