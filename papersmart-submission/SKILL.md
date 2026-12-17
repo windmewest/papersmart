@@ -5,7 +5,7 @@ description: "投稿材料、匿名稿、附信与正式包检查。Prepare jour
 
 # PaperSmart Submission
 
-以作者最新保存的 Markdown 主稿为准。发表前保持 .md，用户明确要求或正式交付时才从已核版本派生格式，不回写覆盖主稿。提修改意见时标出文件、当前实际行号与原句；实施局部编辑遵循同级 papersmart-writing/references/markdown.md。
+先读同级 Writing 的 [格式规则](../papersmart-writing/references/formats.md)。作者自选 Markdown 或 Word 主稿，优先本次明确目标和当前版本。Markdown 按实际行号；Word 按选区、章节与原句，保留图表、域和作者格式，只标黄改动文字。指定范围外的联动只报告。仅审阅不写稿。
 
 ## Project location
 
@@ -29,7 +29,7 @@ Read from the active project:
 3. `02_reference/reference_index.md`
 4. `02_reference/target_journal` files relevant to submission
 5. `02_reference/writing_samples` when submission tone or format needs style comparison
-6. `03_output/manuscript/paper.md`
+6. `the selected manuscript`
 7. `03_output/tables`
 8. `03_output/figures`
 9. `03_output/supplement/claim_source_map.md`, if present
@@ -69,7 +69,7 @@ Use stable names such as:
   supplementary/
 ```
 
-Only at explicit export or formal submission, generate `.docx`, `.pdf`, `.xlsx`, or other formatted files only when the user asks or the journal requires them. Use the Documents, Spreadsheets, or Presentations skills when those formats require rendering and verification.
+When preparing additional delivery copies, generate `.docx`, `.pdf`, `.xlsx`, or other formatted files only when the user asks or the journal requires them. Use the Documents, Spreadsheets, or Presentations skills when those formats require rendering and verification.
 
 ## Anonymization Rules
 

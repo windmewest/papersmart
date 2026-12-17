@@ -1,4 +1,4 @@
 interface:
   display_name: "PaperSmart Literature"
-  short_description: "文献研究统一入口，自动协调 Zotero 检索、采集、入库、PDF 预处理、精读与综述"
+  short_description: "文献研究与论文写改统一入口 · MD / DOCX"
   default_prompt: "Use $papersmart-literature for this PaperSmart task."

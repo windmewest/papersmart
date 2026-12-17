@@ -1,6 +1,6 @@
 {
   "name": "papersmart",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "PaperSmart manuscript workflow skills and slash commands for scientific writing projects.",
   "author": {
     "name": "PaperSmart"
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "PaperSmart",
     "shortDescription": "Manage scientific manuscript projects with PaperSmart",
-    "longDescription": "Twelve research workflows with coordinated Zotero intake, page evidence, and collaborative line-based Markdown editing.",
+    "longDescription": "Research, Zotero intake and page evidence with author-selected Markdown and Word manuscripts, line edits and highlighted selection edits.",
     "developerName": "PaperSmart",
     "category": "Productivity",
     "capabilities": [

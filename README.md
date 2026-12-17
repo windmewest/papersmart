@@ -1,7 +1,10 @@
-# PaperSmart 0.6.2 · 任意目录项目
+# PaperSmart 0.6.3 · 任意目录项目
+
+[主稿选择](papersmart-writing/references/formats.md) · $papersmart-literature 可直接写作、改稿。每篇独立选择 Markdown 或 Word。Word 可嵌图、按选区改写并高亮。实时选区需要宿主支持，已保存 DOCX 局部文字工具需 python-docx 1.2+。
+
 
 - [Literature 一次调用](papersmart-literature/references/workflow.md) · 例：$papersmart-literature 检索建筑外墙局部修缮色差研究，采集到我的指定 Zotero 集合，预处理可得 PDF，继续比较测色方法和研究局限。写入需要 Zotero 10 本机授权；受限来源按实际访问能力处理。
-- [Writing 按行改稿](papersmart-writing/references/markdown.md) · 例：$papersmart-writing 只改 paper.md 第 35–38 行，保留引文，展示差异。与作者共用一份 Markdown 主稿直到发表前。
+- [Writing 按行改稿](papersmart-writing/references/markdown.md) · 例：$papersmart-writing 只改 paper.md 第 35–38 行，保留引文，展示差异。
 
 
 直接在任意论文目录调用 Skill。指定路径优先，未指定时从当前目录向上识别最近的论文配置，否则使用当前文件夹。无需 projects/、注册或初始化。既有项目保留原位。共享文献与模板独立存放，见[共享目录配置](papersmart-workspace/references/init.md)。

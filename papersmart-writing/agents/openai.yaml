@@ -1,4 +1,4 @@
 interface:
   display_name: "PaperSmart Writing"
-  short_description: "Markdown 论文主稿撰写、按行修改、章节重构和全文整合"
+  short_description: "撰写 Markdown 或 Word 论文，按行修改或按选区改写、高亮和插图 · MD / DOCX"
   default_prompt: "Use $papersmart-writing for this PaperSmart task."

@@ -1,13 +1,15 @@
 ---
 name: papersmart-writing
-description: "Markdown 论文主稿撰写、按行修改、章节重构和全文整合。Draft or edit the live Markdown manuscript by line number."
+description: "撰写 Markdown 或 Word 论文，按行修改或按选区改写、高亮和插图。Draft and edit MD or Word manuscripts."
 ---
 
 # PaperSmart Writing
 
-## Markdown 主稿
+## 作者选择主稿
 
-发表前始终以用户共同维护的 Markdown 为主稿，默认不生成 Word 或 PDF。先读 [按行编辑规范](references/markdown.md)。用户指定行号时直接调用 scripts/md_lines.py 读取和预览指定位置，按要求实施，无需切换 Skill 或启动整篇写稿流程。行号从 1 开始，含空行。禁止用旧上下文覆盖作者手改。新段落优先一句一行。局部修改范围优先于后文一般规则。
+先读 [格式与修改规则](references/formats.md)。两种格式都能从初稿用到发表前，每篇独立选择，不强制转换。明确或已有主稿就沿用；新稿未定先询问。接收 Literature 的写作或修订任务时直接实施。
+- Markdown 读 [按行规则](references/markdown.md)，用 scripts/md_lines.py 按磁盘行号编辑。
+- Word 用 Documents 技能与原生选区或 scripts/word_selection.py，核对当前版本，局部修改默认标黄变化文字，保护图片、图注、引文域和作者格式。只处理选区时不触发整篇写作步骤。
 
 ## Project location
 
@@ -16,4 +18,4 @@ description: "Markdown 论文主稿撰写、按行修改、章节重构和全文
 
 纯审阅交 review，系统返修按 revision 规则，仅讨论交 research。写稿读 [完整写作流程](references/draft.md)，保留原有污染检查。
 复用已确认论证，委托 literature 补检、analysis 复算、figures 制图。已有资料充分时无需机械重复步骤。逐条维护主张与证据映射，不凑文献数量。
-直接引文用 {{quote:证据ID}}，按 papersmart-literature/references/evidence.md 核验渲染。不得重打原话。缺证据保留明确 TODO。主结论变化时先列备选解释，禁止将讨论、审稿意见和操作说明写进正文。
+Markdown 直接引文用 {{quote:证据ID}}，按 papersmart-literature/references/evidence.md 核验渲染。Word 依格式规则从已核记录插入并回读。不得重打原话。缺证据保留明确 TODO。主结论变化时先列备选解释，禁止将讨论、审稿意见和操作说明写进正文。

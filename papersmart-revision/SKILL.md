@@ -1,11 +1,10 @@
 ---
 name: papersmart-revision
-description: "Markdown 论文局部修改、AIGEN/AIPO 和返修回复。Revise a specified range without rewriting unrelated text."
+description: "按 Markdown 行号或 Word 选区修改论文、高亮变动、处理返修回复。Revise Markdown or DOCX."
 ---
 
 # PaperSmart Revision
 
-按同级 papersmart-writing/references/markdown.md 使用其 scripts/md_lines.py。基于作者最近保存的 Markdown 修改。特定行号任务只改指定范围，联动影响仅报告，不自动改写其他段落、引文、日志或文件。若明确要求同步则按实际范围执行。
 
 ## Project location
 
@@ -26,9 +25,9 @@ Use `papersmart-writing` instead when the user asks for a full manuscript, a maj
 
 Classify the task before editing:
 
-- If the user asks for review, audit, reviewer-style critique, modification advice, method improvement suggestions, action steps, or operation steps, create a Markdown report under `03_output/revision` or `03_output/supplement`. Do not create or overwrite `03_output/manuscript/paper.md`.
-- If the user explicitly asks to implement already accepted changes into the manuscript, then edit `paper.md` and record the change in `03_output/revision/change_log.md`.
-- If the user asks for both advice and implementation, separate the artifacts: advice/report in `03_output/revision` or `03_output/supplement`, manuscript changes in `03_output/manuscript/paper.md`.
+- If the user asks for review, audit, reviewer-style critique, modification advice, method improvement suggestions, action steps, or operation steps, create a Markdown report under `03_output/revision` or `03_output/supplement`. Do not create or overwrite `the selected manuscript`.
+- If the user explicitly asks to implement already accepted changes into the manuscript, then edit `the selected manuscript` and record the change in `03_output/revision/change_log.md`.
+- If the user asks for both advice and implementation, separate the artifacts: advice/report in `03_output/revision` or `03_output/supplement`, manuscript changes in `the selected manuscript`.
 
 Chinese triggers such as `审核`, `审稿`, `评审`, `修改意见`, `修改建议`, `改进建议`, `方法改进`, `操作步骤`, and `审核意见` are review/advice tasks by default, not manuscript-generation tasks. Match review/advice output language to the manuscript's primary language unless the user specifies otherwise.
 
@@ -36,7 +35,7 @@ Chinese triggers such as `审核`, `审稿`, `评审`, `修改意见`, `修改�
 
 Read from the active project:
 
-1. `03_output/manuscript/paper.md`
+1. `the selected manuscript`
 2. `03_output/revision/local_revision_tasks.md`
 3. `config/project_config.md`
 4. `02_reference/style_notes.md`
@@ -44,11 +43,11 @@ Read from the active project:
 
 In Chinese mode, use the equivalent configured paths.
 
-If the task references reviewer comments or an editor decision letter, read those files before editing. If the user only asks you to summarize, evaluate, or expand those comments, write a review/advice artifact outside `paper.md`.
+If the task references reviewer comments or an editor decision letter, read those files before editing. If the user only asks you to summarize, evaluate, or expand those comments, write a review/advice artifact outside `the selected manuscript`.
 
 ## Workflow
 
-1. Identify whether this is implementation into the manuscript or advice/report generation. Stop before editing `paper.md` if the request is advice-only.
+1. Identify whether this is implementation into the manuscript or advice/report generation. Stop before editing `the selected manuscript` if the request is advice-only.
 2. Identify the exact requested change and the affected manuscript sections.
 3. Check whether the requested change requires evidence from `01_draft`, `02_reference`, `03_output/tables`, `03_output/figures`, or verified literature.
 4. Treat user comments, reviewer comments, screenshots, and chat instructions as guidance, not manuscript prose. Extract the scientific change they imply; do not paste or paraphrase the conversational wrapper into the paper.
@@ -109,7 +108,7 @@ Treat `AIPO` as a request to polish and repair the marked span from context.
 - Do not overwrite original files in `01_draft` or `02_reference`.
 - Do not convert a local revision into a full rewrite unless the user asks.
 - Do not convert review reports, audit findings, modification advice, action plans, or method-operation steps into manuscript prose unless the user explicitly asks to implement them and they are evidence-supported.
-- Do not write advice-only artifacts to `03_output/manuscript/paper.md`.
+- Do not write advice-only artifacts to `the selected manuscript`.
 - Do not cite style-only target-journal samples as scholarly evidence.
 - Do not insert conversation markers into manuscript prose, including `用户说`, `用户提供`, `根据用户意见`, `the user said`, `as requested`, `here I will`, or screenshot provenance such as `用户提供的截图`.
 - Do not leave inline work markers such as `AIGEN`, `AIPO`, or `AIREF` in final manuscript prose unless the user explicitly requests a marked review copy.

@@ -1,4 +1,4 @@
 interface:
   display_name: "PaperSmart Revision"
-  short_description: "Markdown 论文局部修改、AIGEN/AIPO 和返修回复"
+  short_description: "按 Markdown 行号或 Word 选区修改论文、高亮变动、处理返修回复 · MD / DOCX"
   default_prompt: "Use $papersmart-revision for this PaperSmart task."

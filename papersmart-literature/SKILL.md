@@ -1,9 +1,15 @@
 ---
 name: papersmart-literature
-description: "文献研究统一入口，自动协调 Zotero 检索、采集、入库、PDF 预处理、精读与综述。Coordinate literature research end to end."
+description: "文献研究与论文写改统一入口。检索、Zotero、综述、Markdown 按行或 Word 选区撰写和修改。Research, draft or edit MD and DOCX."
 ---
 
 # PaperSmart Literature
+
+## 主稿选择与直接编辑
+
+作者只需调用 Literature。要起草论文、将综述写入稿件或修改选区时，直接读取同级 papersmart-writing 的 [格式规则](../papersmart-writing/references/formats.md) 和 SKILL.md，按需读取 revision、figures、airef 并在当前任务完成。无需用户切换 Skill。用户指定或已有主稿优先。新稿未定时先让作者选 Markdown 或 Word，再落稿。只搜文献无需选择格式。
+- Markdown 按实际行号及原句处理。Word 先核对实时选区，默认仅标黄变化文字，可使用原生图表与图注。
+- 局部修改只处理指定内容；不自动启动整套检索、入库、重写或转换。仅要求提供意见时不写稿。文献精读卡与 PDF 派生 Markdown 不决定论文格式。
 
 ## 一次调用
 

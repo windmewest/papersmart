@@ -31,15 +31,24 @@ def iter_targets(paths: list[Path]) -> list[Path]:
     for path in paths:
         if path.is_dir():
             targets.extend(sorted(path.rglob("*.md")))
+            targets.extend(sorted(p for p in path.rglob("*.docx") if not p.name.startswith("~$")))
         else:
             targets.append(path)
     return targets
 
 
 def scan(path: Path) -> list[tuple[str, int, str]]:
-    text = path.read_text(encoding="utf-8", errors="ignore")
+    if path.suffix.lower()==".docx":
+        from zipfile import ZipFile
+        from xml.etree import ElementTree as ET
+        w="{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+        with ZipFile(path) as archive:
+            body=ET.fromstring(archive.read("word/document.xml"))
+        lines=["".join(t.text or "" for t in p.iter(w+"t")) for p in body.iter(w+"p")]
+    else:
+        lines=path.read_text(encoding="utf-8", errors="ignore").splitlines()
     findings: list[tuple[str, int, str]] = []
-    for line_no, line in enumerate(text.splitlines(), start=1):
+    for line_no, line in enumerate(lines, start=1):
         for label, pattern in PATTERNS:
             if pattern.search(line):
                 findings.append((label, line_no, line.strip()))
@@ -48,7 +57,7 @@ def scan(path: Path) -> list[tuple[str, int, str]]:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Audit manuscript files for conversation or comment leakage.")
-    parser.add_argument("--file", action="append", dest="files", required=True, help="Markdown file or directory to scan. Repeat for multiple targets.")
+    parser.add_argument("--file", action="append", dest="files", required=True, help="Markdown, DOCX or directory. Reports line or Word paragraph number.")
     parser.add_argument("--warn-only", action="store_true", help="Always exit 0 even when findings are present.")
     return parser.parse_args()
 

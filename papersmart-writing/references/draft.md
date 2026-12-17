@@ -13,21 +13,21 @@ Draft a complete, traceable, journal-aware manuscript from PaperSmart materials.
 
 Before creating or updating any output, classify the requested artifact:
 
-- `manuscript`: formal article text only. Output to `03_output/manuscript/paper.md` or a user-specified manuscript path.
+- `manuscript`: formal article text only. Output to `the selected manuscript` or a user-specified manuscript path.
 - `review_report`: reviewer-style assessment, pre-submission review, audit findings, reviewer comments, or accept/reject advice. Output to `03_output/revision/*`.
 - `revision_advice`: modification advice, local revision tasks, improvement checklist, response strategy, or author action plan. Output to `03_output/revision/*`.
 - `supplement_plan`: method operation steps, GIS workflow, data plan, analysis plan, visualization plan, evidence matrix, or claim-source map. Output to `03_output/supplement/*`.
 - `translation`: translated manuscript or translation notes. Output to `03_output/translation/*`.
 
-`03_output/manuscript/paper.md` is manuscript-only. Do not write audit opinions, review reports, reviewer comments, modification advice, method-operation plans, checklists, or implementation instructions into `paper.md`, even if the user has provided them as detailed prose.
+`the selected manuscript` is manuscript-only. Do not write audit opinions, review reports, reviewer comments, modification advice, method-operation plans, checklists, or implementation instructions into `the selected manuscript`, even if the user has provided them as detailed prose.
 
-Requests containing phrases such as `review`, `audit`, `reviewer report`, `review comments`, `revision advice`, `modification advice`, `method improvement`, `operations plan`, `审核`, `审稿`, `评审`, `修改意见`, `修改建议`, `改进建议`, `操作步骤`, or `方法改进步骤` are advice/review tasks by default. For these tasks, create a Markdown file under `03_output/revision` or `03_output/supplement`; do not create or overwrite `paper.md` unless the user explicitly says to implement the advice into the manuscript.
+Requests containing phrases such as `review`, `audit`, `reviewer report`, `review comments`, `revision advice`, `modification advice`, `method improvement`, `operations plan`, `审核`, `审稿`, `评审`, `修改意见`, `修改建议`, `改进建议`, `操作步骤`, or `方法改进步骤` are advice/review tasks by default. For these tasks, create a Markdown file under `03_output/revision` or `03_output/supplement`; do not create or overwrite `the selected manuscript` unless the user explicitly says to implement the advice into the manuscript.
 
 Review/advice output language should follow the manuscript's primary language unless the user specifies otherwise.
 
 ## Critical Rule: Keep Conversation Out Of The Manuscript
 
-The manuscript is a scholarly artifact, not a record of the chat. Never place user comments, assistant plans, screenshot provenance, task instructions, or conversational replies into `03_output/manuscript/paper.md`.
+The manuscript is a scholarly artifact, not a record of the chat. Never place user comments, assistant plans, screenshot provenance, task instructions, or conversational replies into `the selected manuscript`.
 
 Forbidden manuscript language includes:
 
@@ -58,7 +58,7 @@ TODO: [specific missing evidence or action]
 
 Apply this rule to missing citations, unverified case facts, incomplete financial or operational evidence, unresolved author confirmations, missing data, and uncertain journal requirements.
 
-Do not convert evidence gaps into manuscript commentary. In `paper.md`, avoid statements such as "this evidence can be completed later", "this does not affect publishability", "the cautious treatment is better", or "the claim is temporarily not treated as settled". Put decision rationale in `03_output/revision`, `03_output/supplement`, `logs/writing_log.md`, or `logs/decision_log.md`.
+Do not convert evidence gaps into manuscript commentary. In `the selected manuscript`, avoid statements such as "this evidence can be completed later", "this does not affect publishability", "the cautious treatment is better", or "the claim is temporarily not treated as settled". Put decision rationale in `03_output/revision`, `03_output/supplement`, `logs/writing_log.md`, or `logs/decision_log.md`.
 
 Unsupported examples and unresolved cases must not be written as settled findings. Either remove them from the core argument or keep a precise `TODO: [specific missing evidence or action]` at the point where the claim would need support.
 
@@ -96,7 +96,7 @@ Question rules:
 - Explain the impact or tradeoff of each option in one short sentence.
 - In Chinese mode, ask in Chinese and label the final option as `自行输入`. In English mode, ask in English and label it as `Other / custom input`.
 - After the user answers, continue from the answer and record material decisions in `logs/decision_log.md`, `logs/writing_log.md`, `03_output/revision/change_log.md`, or the relevant supplement file.
-- Never copy the clarification question, options, user answer, or assistant reasoning into `03_output/manuscript/paper.md`. Use the answer only to guide formal manuscript prose, plans, logs, or TODOs.
+- Never copy the clarification question, options, user answer, or assistant reasoning into `the selected manuscript`. Use the answer only to guide formal manuscript prose, plans, logs, or TODOs.
 
 Use this format:
 
@@ -143,7 +143,7 @@ For local revisions after a full manuscript already exists, prefer `PaperSmart-r
 13. Save `03_output/supplement/visualization_plan.md` when data or diagrams are useful. Choose figures because they clarify interpretation, not because files happen to exist.
 14. Generate or update tables in `03_output/tables` and figures in `03_output/figures`. Every table and figure needs a stable file name, concise title, complete caption, data source, and in-text citation.
 15. Create or update `03_output/supplement/claim_source_map.md`, mapping major claims to user materials, data, figures/tables, literature, or `TODO: [specific missing evidence or action]`.
-16. Draft `03_output/manuscript/paper.md`, following target journal structure when known. Use manuscript voice only. Do not include meta-comments about the user, the assistant, the chat, screenshots, review comments, revision advice, method-operation steps, drafting choices, clarification questions, selected options, or explanations that evidence gaps can be filled later.
+16. Draft `the selected manuscript`, following target journal structure when known. Use manuscript voice only. Do not include meta-comments about the user, the assistant, the chat, screenshots, review comments, revision advice, method-operation steps, drafting choices, clarification questions, selected options, or explanations that evidence gaps can be filled later.
 17. Update `03_output/revision/change_log.md`; update `logs/writing_log.md` and `logs/decision_log.md` for major writing or evidence decisions.
 18. Run a quality pass and contamination audit before delivery.
 
@@ -203,7 +203,7 @@ Use companion skills when their trigger fits:
 
 - Use `find-skills` to choose the smallest useful skill set for a complex request.
 - Use `papersmart-workspace` for routine new project folders after the workspace exists.
-- Use `PaperSmart-revision` for focused edits after `03_output/manuscript/paper.md` exists.
+- Use `PaperSmart-revision` for focused edits after `the selected manuscript` exists.
 - Use `PaperSmart-translation` for Chinese academic translation.
 - Use `PaperSmart-figures` for figure planning, generation, and QA.
 - Use `PaperSmart-submission` for journal submission packages.
@@ -216,10 +216,10 @@ Use companion skills when their trigger fits:
 
 ## Manuscript Contamination Audit
 
-Before handoff, scan `03_output/manuscript/paper.md` for conversation leakage. Use the bundled script when a local manuscript file exists:
+Before handoff, scan `the selected manuscript` for conversation leakage. Use the bundled script when a local manuscript file exists:
 
 ```bash
-python shared/skills/papersmart-writing/scripts/audit_manuscript_contamination.py --file <active_project>/03_output/manuscript/paper.md
+python scripts/audit_manuscript_contamination.py --file "SELECTED_MANUSCRIPT"
 ```
 
 In Chinese mode, use the configured manuscript path. If the script reports high-risk matches, remove them from the manuscript and move any useful decision rationale, review comments, modification advice, or method-operation steps to logs, `03_output/revision`, or `03_output/supplement`.
