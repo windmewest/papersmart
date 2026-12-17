@@ -1,9 +1,11 @@
 ---
 name: papersmart-zotero
-description: "文献采集入库与预处理、知网 CNKI、SCI/SCIE、Web of Science、ScienceDirect、DOI、RIS/BibTeX、Zotero Connector 排错。"
+description: "Zotero 专项维护、集合读取、知网转换器和导入排错。For research collection use papersmart-literature."
 ---
 
 # PaperSmart Zotero
+
+Literature 主导研究流程。受其协调时直接完成本步骤并向同一任务返回结果，不再次转交入口。对明确要求入库的个人集合，使用同级 papersmart-literature/references/workflow.md 和 scripts/pipeline.py 经 Zotero 10 授权写入。读库、安装检查、仅检索不写 Zotero。禁止直接修改数据库。
 
 ## Project location
 

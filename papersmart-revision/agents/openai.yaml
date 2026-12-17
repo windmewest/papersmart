@@ -1,4 +1,4 @@
 interface:
   display_name: "PaperSmart Revision"
-  short_description: "局部修订、返修回复、AIGEN/AIPO。Apply targeted edits and respond to "
-  default_prompt: "Use $papersmart-revision for the requested PaperSmart workflow."
+  short_description: "Markdown 论文局部修改、AIGEN/AIPO 和返修回复"
+  default_prompt: "Use $papersmart-revision for this PaperSmart task."

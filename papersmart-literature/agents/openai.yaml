@@ -1,4 +1,4 @@
 interface:
   display_name: "PaperSmart Literature"
-  short_description: "文献检索、精读、综述、方法比较、分批筛选与逐页证据检索。Search and synthesize scholar"
-  default_prompt: "Use $papersmart-literature for the requested PaperSmart workflow."
+  short_description: "文献研究统一入口，自动协调 Zotero 检索、采集、入库、PDF 预处理、精读与综述"
+  default_prompt: "Use $papersmart-literature for this PaperSmart task."

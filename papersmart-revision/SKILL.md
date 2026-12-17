@@ -1,9 +1,11 @@
 ---
 name: papersmart-revision
-description: "局部修订、返修回复、AIGEN/AIPO。Apply targeted edits and respond to reviewers."
+description: "Markdown 论文局部修改、AIGEN/AIPO 和返修回复。Revise a specified range without rewriting unrelated text."
 ---
 
 # PaperSmart Revision
+
+按同级 papersmart-writing/references/markdown.md 使用其 scripts/md_lines.py。基于作者最近保存的 Markdown 修改。特定行号任务只改指定范围，联动影响仅报告，不自动改写其他段落、引文、日志或文件。若明确要求同步则按实际范围执行。
 
 ## Project location
 

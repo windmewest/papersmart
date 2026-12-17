@@ -1,4 +1,7 @@
-# PaperSmart 0.6.1 · portable projects
+# PaperSmart 0.6.2 · portable projects
+
+Use $papersmart-literature to coordinate search, selection, authorized Zotero intake, PDF indexing and synthesis. See the [batch guide](papersmart-literature/references/workflow.md). Writes require Zotero 10 local authorization and a selected personal collection. Web access and subscriptions still depend on the host. Keep the manuscript in Markdown and request edits with one-based, inclusive line numbers. See [Markdown editing](papersmart-writing/references/markdown.md).
+
 
 Open any paper folder and call a Skill directly. Explicit paths win. From a nested directory, the nearest paper configuration identifies the root, otherwise the current directory is used. No projects/ parent, registration or scaffolding is required. To use a shared library, point PAPERSMART_SHARED or ~/.papersmart/shared-path.txt at the absolute shared directory. Run python papersmart-workspace/scripts/projects.py to inspect resolved paths. Optional setup uses new_project.py --project-dir "folder" --dry-run. Legacy projects stay in place.
 

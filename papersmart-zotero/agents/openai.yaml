@@ -1,4 +1,4 @@
 interface:
   display_name: "PaperSmart Zotero"
-  short_description: "文献采集入库与预处理、知网 CNKI、SCI/SCIE、Web of Science、ScienceDirect、"
-  default_prompt: "Use $papersmart-zotero for the requested PaperSmart workflow."
+  short_description: "Zotero 专项维护、集合读取、知网转换器和导入排错"
+  default_prompt: "Use $papersmart-zotero for this PaperSmart task."

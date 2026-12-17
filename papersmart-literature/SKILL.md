@@ -1,9 +1,13 @@
 ---
 name: papersmart-literature
-description: "文献检索、精读、综述、方法比较、分批筛选与逐页证据检索。Search and synthesize scholarly literature."
+description: "文献研究统一入口，自动协调 Zotero 检索、采集、入库、PDF 预处理、精读与综述。Coordinate literature research end to end."
 ---
 
 # PaperSmart Literature
+
+## 一次调用
+
+完整文献任务按 [检索到研究](references/workflow.md) 执行。你是主入口，主动读取同级 papersmart-zotero 的操作规则并直接执行必要步骤，不要求用户再次调用 Skill。把检索结果筛选、附件获取、Zotero 回读、scripts/pipeline.py 批处理、文献矩阵与后续综合串起来。已有 Zotero 集合可以直接接入。首次授权、登录、歧义和权限限制只暂停受影响的步骤，其余继续。只要检索式、只读或本地任务不得附带真实库写入。
 
 ## Project location
 

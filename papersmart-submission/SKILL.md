@@ -5,6 +5,8 @@ description: "投稿材料、匿名稿、附信与正式包检查。Prepare jour
 
 # PaperSmart Submission
 
+以作者最新保存的 Markdown 主稿为准。发表前保持 .md，用户明确要求或正式交付时才从已核版本派生格式，不回写覆盖主稿。提修改意见时标出文件、当前实际行号与原句；实施局部编辑遵循同级 papersmart-writing/references/markdown.md。
+
 ## Project location
 
 以用户指定的论文目录为准，否则使用当前论文目录。任意文件夹均可直接使用，无需注册、迁移、共享配置或创建模板。需要解析时用同级 papersmart-workspace/scripts/projects.py，保留用户工作目录。跨项目文献库使用其 library 值，受授权范围限制。共享资料可缺省，历史 active_project 不得改变当前目标。沿用现有目录、语言与用户约定，下面的路径是相对论文目录的默认值。只读任务不写文件。
@@ -67,7 +69,7 @@ Use stable names such as:
   supplementary/
 ```
 
-Generate `.docx`, `.pdf`, `.xlsx`, or other formatted files only when the user asks or the journal requires them. Use the Documents, Spreadsheets, or Presentations skills when those formats require rendering and verification.
+Only at explicit export or formal submission, generate `.docx`, `.pdf`, `.xlsx`, or other formatted files only when the user asks or the journal requires them. Use the Documents, Spreadsheets, or Presentations skills when those formats require rendering and verification.
 
 ## Anonymization Rules
 
