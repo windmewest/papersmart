@@ -8,6 +8,7 @@ import evidence as ev
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'papersmart-zotero/scripts'))
 from local_import import Local
+from connector_guard import doi as canonical_doi, page_rows, is_pdf
 from zotero_read import local_pdf, token
 
 def selected_file(root,relative):
@@ -74,7 +75,7 @@ def run(plan,root,library,output,write=False,client=None,storage=None):
             item=dict(title=entry.get('title',''),zotero='pending' if write else 'local_only',pdf='missing')
             report['records'].append(item)
             try:
-                doi=re.sub(r'^https?://(?:dx\.)?doi\.org/','',entry.get('DOI','').strip().lower())
+                doi=canonical_doi(entry.get('DOI'))
                 item['doi']=doi
                 if doi and not re.fullmatch(r'10\.\d{4,9}/\S+',doi):
                     raise ValueError('Invalid DOI')
@@ -84,14 +85,20 @@ def run(plan,root,library,output,write=False,client=None,storage=None):
                 if entry.get('pdf'):
                     file=selected_file(root,entry['pdf'])
                     item['pdf']='available'
-                key=(doi,ev.sha(file.read_bytes()) if file else '')
+                key=(doi,entry.get('itemKey'),ev.sha(file.read_bytes()) if file else '')
                 if doi and key in seen:
                     item.update(zotero='duplicate_candidate',pdf='see_previous')
                     continue
                 ref='doi:'+doi if doi else ''
-                if client and doi and not client.stopped:
+                pinned=bool(entry.get('itemKey') and entry.get('verifiedParent') is True)
+                route=plan.get('route','api')
+                if route=='api':
+                    route=entry.get('route',route)
+                if route not in ('api','connector'):
+                    raise ValueError('Unknown import route')
+                if client and (doi or pinned) and not client.stopped:
                     try:
-                        k=client.article(dict(entry,DOI=doi),collection)
+                        k=client.article(dict(entry,DOI=doi,route=route),collection)
                         item.update(zotero='bound',item=k)
                         ref=client.server+':users/0:'+k
                         if file and entry.get('matched') is True:
@@ -99,8 +106,8 @@ def run(plan,root,library,output,write=False,client=None,storage=None):
                         elif file:
                             item['attachment_status']='verify_pdf_identity'
                         elif storage:
-                            rows=client.call('GET','users/0/items/'+k+'/children')
-                            pdfs=[r for r in rows if r['data'].get('contentType')=='application/pdf']
+                            rows=page_rows(lambda path:client.call('GET',path),'users/0/items/'+k+'/children')
+                            pdfs=[r for r in rows if is_pdf(r['data'])]
                             if len(pdfs)==1:
                                 child=token(pdfs[0]['key'])
                                 uri=client.call('GET','users/0/items/'+child+'/file/view/url')
@@ -110,7 +117,7 @@ def run(plan,root,library,output,write=False,client=None,storage=None):
                                 item['attachment_status']='choose_version'
                     except Exception as err:
                         item['zotero_error']=str(err)
-                if write and not doi:
+                if write and not doi and not pinned:
                     item['zotero']='connector_required'
                 if file:
                     item['pdf']='processing'
@@ -119,7 +126,14 @@ def run(plan,root,library,output,write=False,client=None,storage=None):
                     if entry.get('pdf') and entry.get('matched') is not True:
                         ref=''
                         item['identity']='unverified'
+                    if item.get('zotero_error') and entry.get('pdf'):
+                        ref='doi:'+doi if doi and entry.get('matched') is True else ''
                     info=ev.ingest(db,library,file,ref,entry.get('layout','one'),plan.get('ocr',''))
+                    if item.get('attachment') and not item.get('zotero_error') and ref:
+                        binding=dict(info,item=item['item'],attachment=item['attachment'],title=item['title'],doi=doi)
+                        with db:
+                            db.execute('INSERT OR REPLACE INTO bindings VALUES(?,?,?,?)',
+                                       (ref,item['attachment'],info['document'],json.dumps(binding,ensure_ascii=False)))
                     item.update(info,pdf='review_required' if info['attention'] else 'indexed')
                     item['hits']=list(ev.search(db,query,3,info['document']))
                     if not item['hits']:

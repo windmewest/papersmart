@@ -3,7 +3,8 @@ import hashlib
 import http.client
 import json
 import re
-from urllib.parse import quote, urlencode, urlsplit
+from urllib.parse import urlencode, urlsplit
+from connector_guard import decide, doi as canonical_doi, page_rows, is_pdf
 from zotero_read import token
 
 class Local:
@@ -83,13 +84,12 @@ class Local:
         return self.create('collections',dict(name=name.strip(),parentCollection=False))
 
     def article(self, record, collection):
-        doi=record['DOI']
+        doi=canonical_doi(record.get('DOI'))
         base='users/0/items/'
-        hits=self.call('GET',base+'top?qmode=everything&q='+quote(doi,safe=''))
-        matches=[r for r in hits if r['data'].get('DOI','').strip().lower()==doi]
-        if len(matches)>1:
-            raise ValueError('Multiple DOI matches, review before importing')
-        if matches:
+        state,matches=decide(record,page_rows(lambda path:self.call('GET',path),base+'top'))
+        if state not in ('new','existing'):
+            raise ValueError('Check Zotero identity before import: '+state)
+        if state=='existing':
             row=matches[0]
             k=token(row['key'])
             collections=row['data'].get('collections',[])
@@ -97,12 +97,16 @@ class Local:
                 self.call('PATCH',base+k,{'collections':collections+[collection]},
                           {'If-Unmodified-Since-Version':str(row['version'])})
         else:
+            if not doi or record.get('route')=='connector':
+                raise ValueError('Connector read-back pending. Do not create another parent.')
+            record=dict(record, DOI=doi)
             data={k:record[k] for k in ('title','DOI','creators','publicationTitle','date','volume',
                     'issue','pages','url','abstractNote','language') if k in record}
             data.update(itemType='journalArticle',collections=[collection])
             k=self.create('items',data)
         actual=self.call('GET',base+k)['data']
-        if actual.get('DOI','').lower().strip()!=doi or collection not in actual.get('collections',[]):
+        check,_=decide(record,[dict(key=k,data=actual)])
+        if check!='existing' or collection not in actual.get('collections',[]):
             raise ValueError('Metadata read-back failed')
         return k
 
@@ -111,21 +115,26 @@ class Local:
         data=file.read_bytes()
         md5=hashlib.md5(data,usedforsecurity=False).hexdigest()
         name=hashlib.sha256(data).hexdigest()+'.pdf'
-        children=self.call('GET',base+token(parent)+'/children')
+        children=list(page_rows(lambda path:self.call('GET',path),base+token(parent)+'/children'))
         pending=[]
+        other_pdf=False
         for item in children:
             d=item['data']
             if d.get('itemType')!='attachment':
                 continue
-            if d.get('md5')==md5:
+            if d.get('parentItem')!=parent:
+                raise ValueError('Attachment parent mismatch')
+            if d.get('md5')==md5 and is_pdf(d):
                 return token(item['key'])
             if d.get('filename')==name:
                 if not d.get('md5') and d.get('linkMode')=='imported_file' and d.get('parentItem')==parent:
                     pending.append(token(item['key']))
                     continue
                 raise ValueError('Prior attachment changed. Check before retry.')
-            if d.get('contentType')=='application/pdf' and not d.get('md5'):
-                raise ValueError('Existing PDF requires manual identity check')
+            if is_pdf(d):
+                other_pdf=True
+        if other_pdf:
+            raise ValueError('Existing PDF or pending sync. Review versions before attaching.')
         if len(pending)>1:
             raise ValueError('Ambiguous incomplete attachments')
         k=pending[0] if pending else self.create('items',dict(itemType='attachment',parentItem=parent,linkMode='imported_file',

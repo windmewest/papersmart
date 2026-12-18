@@ -1,5 +1,7 @@
 # 只读接入
 
+集合预览只描述该集合的现状。执行新建或补件前先按 [预检和网页收尾](connector.md) 区分库内已有记录、仅缺附件、未同步文件和新作品。
+
 省略 --library 时默认使用共享目录下的 literature，与论文目录无关。显式指定可使用独立索引。
 
 参照 [Zotero Local API](https://www.zotero.org/support/dev/web_api/v3/local_api)。开启本机 API 后运行 scripts/zotero_read.py。以下命令在本 Skill 目录下运行，Python 使用装好 literature 依赖的解释器。

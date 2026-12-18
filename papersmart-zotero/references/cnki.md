@@ -2,6 +2,10 @@
 
 Use the user's language or the existing PaperSmart workspace profile. Setup and download checks can run independently of a manuscript project.
 
+## 先查重，再选择
+
+先按 [Connector 规则](connector.md) 完成整批预检。CNKI Search 负责当前页选择，没有查询本地库和跨入口去重的能力。仅将预检通过且完成登记的新增项交给下方第 3 步。单篇详情页与多选结果页不可重复采集。已有题录缺全文时，检索到原文后使用出版平台的 PDF 下载入口，只给原父项添加附件。首发与正式刊发可有不同 filename 或 DOI，核实作者、期刊及出版信息再处理。步骤 5 中的重试仅适用于已核实未保存的作品。每批关闭完成页，保留验证和待处理页。
+
 ## Check the integration
 
 - Identify the active Zotero data directory and the browser with Zotero Connector. Use the desktop data directory's `translators` folder. Leave the database, storage and browser credentials alone.

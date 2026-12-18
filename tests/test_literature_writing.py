@@ -74,6 +74,25 @@ class Tasks(unittest.TestCase):
             self.assertEqual(z.article.call_count,1)
             self.assertTrue(b['records'][0]['reused'])
 
+    def test_connector_plan_never_creates_when_readback_is_delayed(self):
+        z=object.__new__(Local)
+        z.server='demo';z.stopped=False
+        self.entry['route']='api'
+        with patch.object(z,'collection',return_value='demo'),patch.object(z,'call',return_value=[]) as calls:
+            r=run(dict(self.plan,route='connector'),self.p,self.p/'lib',self.p/'out',True,z)
+            self.assertIn('read-back pending',r['records'][0]['zotero_error'])
+            self.assertEqual([c.args[0] for c in calls.call_args_list],['GET'])
+
+    def test_verified_key_without_doi(self):
+        z=object.__new__(Local)
+        z.server='demo';z.stopped=False
+        self.entry.update(DOI='',itemKey='ARTICLE1',verifiedParent=True)
+        row=dict(key='ARTICLE1',data=dict(title=self.entry['title'],collections=['ABCD1234']))
+        with patch.object(z,'collection',return_value='demo'),patch.object(z,'call',side_effect=[[row],row]),patch.object(z,'attach',return_value='ATTACH01') as add:
+            r=run(dict(self.plan,route='connector'),self.p,self.p/'lib',self.p/'out',True,z)
+            self.assertEqual(r['records'][0]['attachment'],'ATTACH01')
+            add.assert_called_once_with('ARTICLE1',self.f.resolve())
+
     def test_resume_upload(self):
         z=object.__new__(Local)
         f=self.f.read_bytes()

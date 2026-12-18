@@ -1,4 +1,4 @@
 interface:
   display_name: "PaperSmart Zotero"
-  short_description: "Zotero 专项维护、集合读取、知网转换器和导入排错"
+  short_description: "Connector 采集前查重、原题录补件、附件回读和网页收尾"
   default_prompt: "Use $papersmart-zotero for this PaperSmart task."
